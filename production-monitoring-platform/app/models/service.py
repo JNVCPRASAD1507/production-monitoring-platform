@@ -1,5 +1,3 @@
-
-
 from datetime import datetime, timezone
 
 from sqlalchemy import (
@@ -9,6 +7,9 @@ from sqlalchemy import (
     DateTime,
     Integer,
 )
+
+from sqlalchemy import DateTime
+
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.core.database import Base
@@ -71,3 +72,16 @@ class Service(Base):
         nullable=False,
     )
 
+    status: Mapped[str] = mapped_column(
+        String(20),
+        default="unknown",
+        nullable=False,
+    )
+
+
+    last_heartbeat_at: Mapped[datetime | None] = mapped_column(
+    DateTime(timezone=True),
+    nullable=True,
+    )
+    
+    

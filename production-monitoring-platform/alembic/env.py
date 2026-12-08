@@ -8,7 +8,7 @@ from app.core.config import settings
 from app.core.database import Base
 
 # Import models so SQLAlchemy registers their tables
-from app.models.service import Service
+from app.models import Service, MetricRecord, HeartbeatEvent
 
 
 config = context.config

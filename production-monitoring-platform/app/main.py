@@ -9,6 +9,11 @@ from app.api.routes.health import router as health_router
 
 from app.api.routes.services import router as services_router
 
+from prometheus_client import make_asgi_app
+
+from app.middleware.metrics import metrics_middleware
+from app.api.routes.monitoring import router as monitoring_router
+
 
 # Configure application logging
 logging.basicConfig(
@@ -27,8 +32,15 @@ app = FastAPI(
     debug=settings.DEBUG,
 )
 
+app.middleware("http")(metrics_middleware)
+
+metrics_app = make_asgi_app()
+
+app.mount("/metrics", metrics_app)
+
 # Register service management routes
 app.include_router(services_router)
+app.include_router(monitoring_router)
 
 # Register health monitoring routes
 app.include_router(health_router)

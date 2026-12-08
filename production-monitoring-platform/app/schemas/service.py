@@ -67,6 +67,10 @@ class ServiceResponse(BaseModel):
     health_check_url: str
 
     is_active: bool
+    
+    status: str
+    
+    last_heartbeat_at: datetime | None
 
     created_at: datetime
 
