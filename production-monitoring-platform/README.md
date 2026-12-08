@@ -62,3 +62,41 @@ GET /health
 
 GET /ready
 
+-------------------------------------------------------------------------------------------------------------
+
+
+## Service Management Module
+
+Implemented service registration and management
+using FastAPI and PostgreSQL.
+
+### Features
+
+- Create monitored services
+- Retrieve registered services
+- Retrieve service by ID
+- Update service configuration
+- Delete services
+- Environment-based filtering
+- Active/inactive filtering
+- Pagination
+- Duplicate service validation
+- Database migrations using Alembic
+
+### API Endpoints
+
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | /api/v1/services | Create service |
+| GET | /api/v1/services | List services |
+| GET | /api/v1/services/{id} | Get service |
+| PATCH | /api/v1/services/{id} | Update service |
+| DELETE | /api/v1/services/{id} | Delete service |
+
+### Testing
+
+Run automated tests:
+
+python -m pytest -v
+
+---------------------------------------------------------------------------------------------------------------

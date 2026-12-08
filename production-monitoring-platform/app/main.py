@@ -7,6 +7,8 @@ from fastapi import FastAPI
 from app.core.config import settings
 from app.api.routes.health import router as health_router
 
+from app.api.routes.services import router as services_router
+
 
 # Configure application logging
 logging.basicConfig(
@@ -25,6 +27,8 @@ app = FastAPI(
     debug=settings.DEBUG,
 )
 
+# Register service management routes
+app.include_router(services_router)
 
 # Register health monitoring routes
 app.include_router(health_router)
